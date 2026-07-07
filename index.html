@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="robots" content="noindex">
+<title>FOUND ME? — Return this item</title>
+<meta name="description" content="You found a lost item. Contact the owner here.">
+
+<!-- ============================================================
+     EDIT YOUR DETAILS — everything personal lives in this block.
+     Search for "EDIT" to find the matching spots in the page body.
+       OWNER NAME ......... Jayanth
+       PHONE 1 ............ +91 90000 00001   (primary)
+       PHONE 2 ............ +91 90000 00002   (backup)
+       EMAIL .............. rcerptechnologies@gmail.com
+       INSTAGRAM .......... your.username
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --yellow:#ffd400;
+    --black:#0d0d0d;
+    --paper:#f4f1e8;
+    --red:#e33b2e;
+    --border:3px solid var(--black);
+    --shadow:6px 6px 0 var(--black);
+    --shadow-sm:4px 4px 0 var(--black);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    background:var(--yellow);
+    color:var(--black);
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+    font-size:16px;
+    line-height:1.5;
+    /* subtle paper grain */
+    background-image:
+      radial-gradient(rgba(13,13,13,.055) 1px, transparent 1.5px);
+    background-size:22px 22px;
+  }
+
+  .wrap{
+    max-width:480px;
+    margin:0 auto;
+    padding:0 16px 48px;
+  }
+
+  /* ---------- hazard tape header ---------- */
+  .tape{
+    background:repeating-linear-gradient(
+      -45deg,
+      var(--black) 0 14px,
+      var(--yellow) 14px 28px
+    );
+    height:18px;
+    border-bottom:var(--border);
+  }
+  .tape--bottom{border-bottom:0;border-top:var(--border);margin-top:48px}
+
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 16px;
+    border-bottom:var(--border);
+    background:var(--paper);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+  }
+  .topbar .dot{
+    display:inline-block;
+    width:10px;height:10px;
+    background:var(--red);
+    border-radius:50%;
+    margin-right:8px;
+    vertical-align:-1px;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1}
+    50%{opacity:.35}
+  }
+
+  /* ---------- hero ---------- */
+  header.hero{padding-top:36px}
+
+  h1{
+    font-family:"Archivo Black",sans-serif;
+    font-size:clamp(56px, 17vw, 88px);
+    line-height:.92;
+    text-transform:uppercase;
+    letter-spacing:-.01em;
+  }
+  h1 .outline{
+    color:transparent;
+    -webkit-text-stroke:2.5px var(--black);
+  }
+
+  .hero p.lede{
+    margin-top:20px;
+    font-size:15px;
+    font-weight:500;
+    max-width:38ch;
+  }
+  .hero p.lede strong{background:var(--black);color:var(--yellow);padding:1px 6px}
+
+  /* ---------- item stamp ---------- */
+  .stamp{
+    margin-top:24px;
+    display:inline-block;
+    border:var(--border);
+    background:var(--paper);
+    box-shadow:var(--shadow-sm);
+    padding:10px 14px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    transform:rotate(-1.5deg);
+  }
+
+  /* ---------- section labels ---------- */
+  .label{
+    margin:44px 0 14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+  .label::after{content:"";flex:1;height:3px;background:var(--black)}
+  .label .num{
+    background:var(--black);
+    color:var(--yellow);
+    padding:2px 8px;
+  }
+
+  /* ---------- contact cards ---------- */
+  .card{
+    border:var(--border);
+    background:var(--paper);
+    box-shadow:var(--shadow);
+    margin-bottom:18px;
+  }
+
+  .card a.action{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:18px 16px;
+    text-decoration:none;
+    color:var(--black);
+    -webkit-tap-highlight-color:transparent;
+    transition:background .15s ease;
+  }
+  .card a.action:active{background:#e9e4d4}
+
+  .card .icon{
+    flex:none;
+    width:44px;height:44px;
+    border:var(--border);
+    display:grid;
+    place-items:center;
+    background:var(--yellow);
+    font-size:20px;
+  }
+  .card .meta{min-width:0}
+  .card .kind{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    opacity:.65;
+  }
+  .card .value{
+    font-size:17px;
+    font-weight:700;
+    word-break:break-all;
+  }
+  .card .arrow{
+    margin-left:auto;
+    font-family:"Archivo Black",sans-serif;
+    font-size:22px;
+    transition:transform .2s ease;
+  }
+  .card a.action:active .arrow{transform:translateX(4px)}
+
+  .card .copyrow{
+    border-top:var(--border);
+    display:flex;
+  }
+  .copybtn{
+    all:unset;
+    flex:1;
+    text-align:center;
+    padding:11px 0;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    cursor:pointer;
+    background:var(--paper);
+    transition:background .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .copybtn:active{background:#e9e4d4}
+  .copybtn.copied{background:var(--black);color:var(--yellow)}
+
+  /* primary card = call first */
+  .card--primary{background:var(--black);color:var(--paper)}
+  .card--primary a.action{color:var(--paper)}
+  .card--primary a.action:active{background:#1f1f1f}
+  .card--primary .icon{border-color:var(--paper);background:var(--yellow);color:var(--black)}
+  .card--primary .kind{opacity:.6}
+  .card--primary .copyrow{border-top:3px solid var(--paper)}
+  .card--primary .copybtn{background:var(--black);color:var(--paper)}
+  .card--primary .copybtn:active{background:#1f1f1f}
+  .card--primary .copybtn.copied{background:var(--yellow);color:var(--black)}
+
+  /* ---------- trust block ---------- */
+  .trust{
+    border:var(--border);
+    background:var(--paper);
+    box-shadow:var(--shadow);
+    padding:18px 16px;
+  }
+  .trust ul{list-style:none}
+  .trust li{
+    display:flex;
+    gap:10px;
+    font-size:14px;
+    padding:8px 0;
+  }
+  .trust li + li{border-top:2px dashed rgba(13,13,13,.25)}
+  .trust li::before{
+    content:"■";
+    flex:none;
+    font-size:11px;
+    line-height:1.9;
+  }
+
+  .thanks{
+    margin-top:44px;
+    font-family:"Archivo Black",sans-serif;
+    font-size:clamp(30px, 9vw, 44px);
+    line-height:1;
+    text-transform:uppercase;
+  }
+  .thanks span{
+    background:var(--black);
+    color:var(--yellow);
+    padding:0 8px;
+    display:inline-block;
+    transform:rotate(-1deg);
+  }
+
+  footer{
+    margin-top:20px;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    opacity:.6;
+  }
+
+  /* ---------- calm entrance ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .r1{animation-delay:.05s}
+  .r2{animation-delay:.15s}
+  .r3{animation-delay:.25s}
+  .r4{animation-delay:.35s}
+  .r5{animation-delay:.45s}
+  .r6{animation-delay:.55s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{animation:none;opacity:1;transform:none}
+    .topbar .dot{animation:none}
+    *{transition:none !important}
+  }
+
+  /* slightly wider phones / small tablets */
+  @media (min-width:420px){
+    body{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<div class="tape" aria-hidden="true"></div>
+
+<div class="topbar reveal r1">
+  <span><span class="dot" aria-hidden="true"></span>LOST ITEM</span>
+  <span>TAG&nbsp;№&nbsp;001</span>
+</div>
+
+<main class="wrap">
+
+  <header class="hero">
+    <h1 class="reveal r2">Found<br><span class="outline">me?</span></h1>
+    <p class="lede reveal r3">
+      This item belongs to <strong>Jayanth Sadam</strong>.
+      If you're reading this, it's probably lost — and you're the
+      person kind enough to help it get home. Thank you.
+    </p>
+    <div class="stamp reveal r3">★ Reward &amp; gratitude guaranteed</div>
+  </header>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="label reveal r4"><span class="num">01</span> Contact me</div>
+
+  <!-- EDIT: PHONE 1 — change both the tel: href and the visible number -->
+  <div class="card card--primary reveal r4">
+    <a class="action" href="tel:+919000000001">
+      <span class="icon" aria-hidden="true">✆</span>
+      <span class="meta">
+        <span class="kind">Call — fastest</span><br>
+        <span class="value">+91 93532 94177</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <div class="copyrow">
+      <button class="copybtn" data-copy="+919353294177" type="button">Copy number</button>
+    </div>
+  </div>
+
+  <!-- EDIT: PHONE 2 -->
+  <div class="card reveal r5">
+    <a class="action" href="tel:+919000000002">
+      <span class="icon" aria-hidden="true">✆</span>
+      <span class="meta">
+        <span class="kind">Call — backup</span><br>
+        <span class="value">+91 94490 93393</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <div class="copyrow">
+      <button class="copybtn" data-copy="+919449003303" type="button">Copy number</button>
+    </div>
+  </div>
+
+  <!-- EDIT: EMAIL -->
+  <div class="card reveal r5">
+    <a class="action" href="mailto:sadamjayanth@gmail.com?subject=I%20found%20your%20item">
+      <span class="icon" aria-hidden="true">✉</span>
+      <span class="meta">
+        <span class="kind">Email</span><br>
+        <span class="value">sadamjayanth@gmail.com</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <div class="copyrow">
+      <button class="copybtn" data-copy="sadamjayanth@gmail.com" type="button">Copy email</button>
+    </div>
+  </div>
+
+  <!-- EDIT: INSTAGRAM — replace your.username in href and value -->
+  <div class="card reveal r6">
+    <a class="action" href="https://instagram.com/sadamdoesart" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true">◎</span>
+      <span class="meta">
+        <span class="kind">Instagram DM</span><br>
+        <span class="value">@sadamdoesart</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <!-- ================= TRUST ================= -->
+  <div class="label reveal r6"><span class="num">02</span> Why trust this page</div>
+
+  <div class="trust reveal r6">
+    <ul>
+      <li>This page exists for one reason: returning this item. Nothing else.</li>
+      <li>No tracking, no cookies, no forms, no downloads. It only shows contact details.</li>
+      <li>You choose how to reach out — call, email, or DM. Whatever feels comfortable.</li>
+      <li>Not able to help right now? No problem — leaving the item where it is safe is help too.</li>
+    </ul>
+  </div>
+
+  <p class="thanks reveal r6">You're the<br><span>good part</span><br>of the internet.</p>
+
+  <footer class="reveal r6">Lost &amp; return tag · scan → contact → done</footer>
+
+</main>
+
+<div class="tape tape--bottom" aria-hidden="true"></div>
+
+<script>
+  // Calm copy feedback: label flips to "Copied ✓" for a moment, then returns.
+  document.querySelectorAll(".copybtn").forEach(function (btn) {
+    var original = btn.textContent;
+    btn.addEventListener("click", function () {
+      navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+        btn.textContent = "Copied ✓";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove("copied");
+        }, 1600);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
